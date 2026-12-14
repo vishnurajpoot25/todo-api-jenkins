@@ -5,6 +5,10 @@ pipeline {
         IMAGE = 'localhost:5001/todo-api'
     }
 
+    triggers {
+        pollSCM('* * * * *')   // har minute GitHub check karo
+    }
+
     stages {
         stage('Test') {
             agent {
