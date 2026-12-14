@@ -1,0 +1,17 @@
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    ports:
+      - "${JENKINS_PORT:-8080}:8080"                # Jenkins UI
+    volumes:
+      - jenkins_home:/var/jenkins_home              # jobs, builds, credentials
+      - /var/run/docker.sock:/var/run/docker.sock   # Jenkins laptop ke Docker se image banayega
+    group_add:
+      - "${DOCKER_GID:-0}"                          # docker.sock chalane ki permission (Linux: getent group docker)
+volumes:
+  jenkins_home:
+networks:
+  default:
+    name: kind          # kind cluster wala network, taaki Jenkins cluster tak pahunche
+    external: true
